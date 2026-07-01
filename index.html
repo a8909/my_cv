@@ -1,0 +1,912 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Boluwatife Shobola — Senior Frontend Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --text: #f0eff5;
+    --muted: #7a7a8c;
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --accent-glow: rgba(108,99,255,0.25);
+    --green: #34d399;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent2);
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(108,99,255,0.2);
+    padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 32px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .hero h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-hover);
+  }
+  .btn-ghost:hover { border-color: var(--accent2); color: var(--accent2); }
+
+  .hero-stack {
+    margin-top: 72px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .hero-stack-label {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .stack-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    font-family: var(--mono); font-size: 12px;
+    padding: 4px 12px; border-radius: 100px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+
+  /* SECTION */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--accent2); letter-spacing: 0.12em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700; letter-spacing: -0.02em;
+    margin-bottom: 48px;
+    line-height: 1.15;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .about-text { font-size: 17px; color: var(--muted); line-height: 1.9; }
+  .about-text p + p { margin-top: 20px; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .stat-num {
+    font-size: 36px; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 13px; color: var(--muted); }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 24px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    min-height: 240px;
+  }
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(108,99,255,0.15);
+  }
+  .project-default {
+    padding: 28px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-default { opacity: 0; pointer-events: none; }
+
+  .project-hover {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(108,99,255,0.95), rgba(167,139,250,0.9));
+    padding: 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-hover { opacity: 1; }
+
+  .project-type {
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 12px;
+  }
+  .project-card:hover .project-type { color: rgba(255,255,255,0.7); }
+
+  .project-name {
+    font-size: 20px; font-weight: 700;
+    letter-spacing: -0.01em; margin-bottom: 8px;
+  }
+  .project-short { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .project-card:hover .project-short { color: rgba(255,255,255,0.8); }
+
+  .project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+  .project-tag {
+    font-family: var(--mono); font-size: 11px;
+    padding: 3px 10px; border-radius: 100px;
+    background: var(--surface2); border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .project-card:hover .project-tag {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.2);
+    color: #fff;
+  }
+
+  .project-hover-title { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+  .project-hover-desc { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.7; flex: 1; }
+  .project-hover-bullets { margin-top: 14px; padding-left: 16px; }
+  .project-hover-bullets li {
+    font-size: 13px; color: rgba(255,255,255,0.8);
+    margin-bottom: 6px; line-height: 1.5;
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px;
+    background: rgba(255,255,255,0.2);
+    color: #fff; font-size: 13px; font-weight: 500;
+    padding: 8px 18px; border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: background 0.2s;
+    width: fit-content;
+  }
+  .project-link:hover { background: rgba(255,255,255,0.3); }
+  .project-link svg { width: 14px; height: 14px; }
+
+  /* SKILLS */
+  .skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .skill-group:hover { border-color: var(--border-hover); }
+  .skill-group-label {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--accent2); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .skill-items { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-item {
+    font-size: 13px;
+    padding: 3px 10px; border-radius: 6px;
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 32px; }
+  .exp-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+  .exp-item:hover { border-color: var(--border-hover); }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .exp-role { font-size: 18px; font-weight: 700; }
+  .exp-company { color: var(--accent2); font-weight: 500; }
+  .exp-period {
+    font-family: var(--mono); font-size: 12px;
+    color: var(--muted); padding: 4px 12px;
+    background: var(--surface2); border-radius: 100px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .exp-desc { font-size: 14px; color: var(--muted); line-height: 1.8; }
+  .exp-bullets { margin-top: 12px; padding-left: 16px; }
+  .exp-bullets li { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .exp-bullets li::marker { color: var(--accent); }
+
+  /* CONTACT */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 64px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .contact-title { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .contact-sub { font-size: 17px; color: var(--muted); margin-bottom: 40px; }
+  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    font-size: 14px; color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent2); color: var(--accent2); transform: translateY(-2px); }
+  .contact-link svg { width: 16px; height: 16px; }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 60px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted);
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px; background: var(--border);
+    margin: 0 60px;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 64px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .contact-box { padding: 40px 24px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .divider { margin: 0 24px; }
+  }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">oxide.dev</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>Boluwatife<br /><span>Shobola.</span></h1>
+    <p class="hero-sub">Senior Frontend Engineer crafting scalable, production-ready web and mobile applications with Angular, React, Next.js and Flutter.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+    <div class="hero-stack">
+      <span class="hero-stack-label">Stack —</span>
+      <div class="stack-pills">
+        <span class="pill">Angular</span>
+        <span class="pill">React</span>
+        <span class="pill">Next.js</span>
+        <span class="pill">Flutter</span>
+        <span class="pill">TypeScript</span>
+        <span class="pill">Tailwind</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid reveal">
+    <div>
+      <h2 class="section-title">Building interfaces that scale.</h2>
+      <div class="about-text">
+        <p>I'm a <strong>Senior Frontend Engineer</strong> based in Lagos, Nigeria, with hands-on experience building enterprise-grade web and mobile applications across fintech, edtech, and e-commerce domains.</p>
+        <p>At <strong>Upperlink Limited</strong>, I work within Agile teams to ship production-ready UIs — from payment checkout flows implementing Luhn algorithm card validation to full database management systems and payroll platforms.</p>
+        <p>I care deeply about <strong>component architecture, performance, and the details</strong> that make a user interface feel effortless. I thrive in cross-functional teams where design and engineering converge.</p>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">3+</div>
+        <div class="stat-label">Years of professional experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Production projects shipped</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5</div>
+        <div class="stat-label">Frameworks mastered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Published Flutter package</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-title reveal">Projects I've built.</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">Fintech · Angular</div>
+          <div class="project-name">PAYGATE Checkout</div>
+          <div class="project-short">Payment checkout flow for purchases and card transactions at Upperlink.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Angular</span>
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Luhn Algorithm</span>
+          <span class="project-tag">REGEXP</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">PAYGATE Checkout</div>
+          <div class="project-hover-desc">Secure checkout flow handling purchases and card transactions. Built with robust validation logic from scratch.</div>
+          <ul class="project-hover-bullets">
+            <li>Implemented Luhn algorithm for card number verification</li>
+            <li>Built CVV and expiry validation using REGEXP for Visa, Verve and Mastercard</li>
+            <li>Developed secure payment UI workflows end-to-end</li>
+          </ul>
+        </div>
+        <a href="https://paygate.upperlink.ng/home" target="_blank" class="project-link">
+          View Live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">SaaS · React.js</div>
+          <div class="project-name">Lancer</div>
+          <div class="project-short">AI-powered business lifecycle platform with real-time chat and freelancer tools.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">Redux Toolkit</span>
+          <span class="project-tag">Sockets</span>
+          <span class="project-tag">Tailwind</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">Lancer</div>
+          <div class="project-hover-desc">End-to-end AI-powered platform for managing the full business lifecycle for clients and freelancers.</div>
+          <ul class="project-hover-bullets">
+            <li>Implemented Redux and Redux Toolkit for complex state management</li>
+            <li>Integrated WebSocket communication for AI chat and messaging</li>
+            <li>Built with Tailwind CSS, SCSS and modern React patterns</li>
+          </ul>
+        </div>
+        <a href="https://www.lancer.work/" target="_blank" class="project-link">
+          View Live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">Finance · React.js</div>
+          <div class="project-name">Invo</div>
+          <div class="project-short">Invoicing platform for creating invoices, tracking expenses and managing clients.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Bootstrap</span>
+          <span class="project-tag">SCSS</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">Invo</div>
+          <div class="project-hover-desc">Full-featured invoicing and expense management platform built collaboratively for scalable frontend use.</div>
+          <ul class="project-hover-bullets">
+            <li>Collaborated with team on scalable frontend architecture</li>
+            <li>Integrated Axios for REST API communication</li>
+            <li>Built with Bootstrap, SCSS and TypeScript</li>
+          </ul>
+        </div>
+        <a href="https://invoice.crysto.name.ng/" target="_blank" class="project-link">
+          View Live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">HR · Angular</div>
+          <div class="project-name">Payroll Application</div>
+          <div class="project-short">Payroll management platform for employee payslip creation, upload and management.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Angular</span>
+          <span class="project-tag">Google Auth</span>
+          <span class="project-tag">TypeScript</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">Payroll Application</div>
+          <div class="project-hover-desc">Enterprise payroll management system with Google-authenticated access, restricted to staff users.</div>
+          <ul class="project-hover-bullets">
+            <li>Implemented Google API authentication restricted to staff only</li>
+            <li>Dashboard for employee creation and payslip lifecycle management</li>
+            <li>Upload, download and manage payslip documents</li>
+          </ul>
+        </div>
+        <a href="https://payslipgenerator.upperlink.ng/auth" target="_blank" class="project-link">
+          View Live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">E-commerce · Angular</div>
+          <div class="project-name">Allies Butchery</div>
+          <div class="project-short">Production-ready e-commerce platform with full OOP architecture and CI/CD.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Angular 16</span>
+          <span class="project-tag">SCSS</span>
+          <span class="project-tag">Bootstrap</span>
+          <span class="project-tag">CI/CD</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">Allies Butchery</div>
+          <div class="project-hover-desc">Responsive e-commerce client project converted from UI designs to full production app.</div>
+          <ul class="project-hover-bullets">
+            <li>Converted Figma UI designs into responsive production application</li>
+            <li>Applied OOP concepts for optimized, scalable solutions</li>
+            <li>Implemented CI/CD workflow using GitHub</li>
+          </ul>
+        </div>
+        <a href="https://alliesbutchery.com/home" target="_blank" class="project-link">
+          View Live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">Enterprise · Angular</div>
+          <div class="project-name">Database Management System</div>
+          <div class="project-short">Enterprise-grade database management system built for Upperlink's internal infrastructure.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Angular</span>
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Enterprise</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">Database Management System</div>
+          <div class="project-hover-desc">Internal enterprise application providing database management capabilities for Upperlink operations.</div>
+          <ul class="project-hover-bullets">
+            <li>Built as part of an Agile engineering team</li>
+            <li>Angular-based enterprise frontend architecture</li>
+            <li>Scalable, maintainable codebase designed for long-term support</li>
+          </ul>
+        </div>
+        <a href="http://nisfront.uplsv.com.ng" target="_blank" class="project-link">
+          View Live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">Flutter · Open Source</div>
+          <div class="project-name">Flutter Theme Handler</div>
+          <div class="project-short">Published Flutter package for zero-boilerplate application theme management.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Flutter</span>
+          <span class="project-tag">Dart</span>
+          <span class="project-tag">pub.dev</span>
+          <span class="project-tag">Open Source</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">Flutter Theme Handler</div>
+          <div class="project-hover-desc">A published open-source Flutter package that allows developers to manage app themes without writing custom logic.</div>
+          <ul class="project-hover-bullets">
+            <li>Published and maintained on pub.dev</li>
+            <li>Integrated state management approach for theme switching</li>
+            <li>Zero custom logic required for developers to switch themes</li>
+          </ul>
+        </div>
+        <a href="https://pub.dev/packages/theme_mode_manager/install" target="_blank" class="project-link">
+          View on pub.dev
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-default">
+        <div>
+          <div class="project-type">Inventory · Angular</div>
+          <div class="project-name">Upperlink Voucher</div>
+          <div class="project-short">Admin inventory management system for voucher operations at Upperlink.</div>
+        </div>
+        <div class="project-tags">
+          <span class="project-tag">Angular</span>
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Admin</span>
+        </div>
+      </div>
+      <div class="project-hover">
+        <div>
+          <div class="project-hover-title">Upperlink Voucher</div>
+          <div class="project-hover-desc">Admin-facing inventory management platform for managing vouchers and related operations.</div>
+          <ul class="project-hover-bullets">
+            <li>Full admin dashboard with inventory management</li>
+            <li>Built for internal enterprise operations at Upperlink</li>
+            <li>Angular-based scalable frontend architecture</li>
+          </ul>
+        </div>
+        <a href="https://voucher.upperlink.ng" target="_blank" class="project-link">
+          View Live
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title reveal">Technical skills.</h2>
+  <div class="skills-wrapper reveal">
+    <div class="skill-group">
+      <div class="skill-group-label">Languages</div>
+      <div class="skill-items">
+        <span class="skill-item">TypeScript</span>
+        <span class="skill-item">JavaScript</span>
+        <span class="skill-item">Dart</span>
+        <span class="skill-item">HTML5</span>
+        <span class="skill-item">CSS3</span>
+        <span class="skill-item">SCSS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Frameworks</div>
+      <div class="skill-items">
+        <span class="skill-item">Angular</span>
+        <span class="skill-item">React.js</span>
+        <span class="skill-item">Next.js</span>
+        <span class="skill-item">Flutter</span>
+        <span class="skill-item">React Native</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">State Management</div>
+      <div class="skill-items">
+        <span class="skill-item">Redux</span>
+        <span class="skill-item">Redux Toolkit</span>
+        <span class="skill-item">Provider</span>
+        <span class="skill-item">GetX</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Styling</div>
+      <div class="skill-items">
+        <span class="skill-item">Tailwind CSS</span>
+        <span class="skill-item">Bootstrap</span>
+        <span class="skill-item">SCSS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Tools</div>
+      <div class="skill-items">
+        <span class="skill-item">GitHub</span>
+        <span class="skill-item">GitLab</span>
+        <span class="skill-item">Postman</span>
+        <span class="skill-item">Figma</span>
+        <span class="skill-item">Swagger</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-label">Other</div>
+      <div class="skill-items">
+        <span class="skill-item">REST APIs</span>
+        <span class="skill-item">WebSockets</span>
+        <span class="skill-item">OOP</span>
+        <span class="skill-item">CI/CD</span>
+        <span class="skill-item">Agile</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2 class="section-title reveal">Where I've worked.</h2>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Frontend Engineer</div>
+          <div class="exp-company">Upperlink Limited</div>
+        </div>
+        <div class="exp-period">Nov 2023 — Present</div>
+      </div>
+      <div class="exp-desc">
+        Working as part of an Agile software development team building enterprise solutions across fintech, HR and database management domains.
+      </div>
+      <ul class="exp-bullets">
+        <li>Collaborate with product managers, designers and backend engineers from idea through production</li>
+        <li>Design, implement and maintain scalable frontend codebases and responsive UIs</li>
+        <li>Build reusable components and translate Figma designs into high-quality maintainable code</li>
+        <li>Consume and test APIs using Postman and Swagger</li>
+      </ul>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Mobile Frontend Engineer Intern</div>
+          <div class="exp-company">Elitepage</div>
+        </div>
+        <div class="exp-period">May 2023 — Nov 2023</div>
+      </div>
+      <div class="exp-desc">
+        Built and supported Flutter mobile applications for school management deployed to the Google Play Store.
+      </div>
+      <ul class="exp-bullets">
+        <li>Performed UX quality assurance testing and resolved product issues</li>
+        <li>Converted requirements into mobile-friendly Flutter products</li>
+        <li>Deployed school management apps including Jimboville, Brisgate and Wisdom Gate</li>
+        <li>Used Shared Preferences for local storage and state management</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <div class="section-label" style="justify-content:center;display:flex;">Contact</div>
+    <div class="contact-title">Let's build something.</div>
+    <p class="contact-sub">Open to full-time roles, freelance contracts and interesting collaborations.</p>
+    <div class="contact-links">
+      <a href="mailto:shobolaboluwatife@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        Email me
+      </a>
+      <a href="https://www.linkedin.com/in/boluwatife-shobola-859059264" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/a8909" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        GitHub
+      </a>
+      <a href="tel:+2349034500772" class="contact-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.88 1.18 2 2 0 012.88 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +234 903 450 0772
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2024 Boluwatife Shobola</span>
+  <span>Lagos, Nigeria · Available for remote work</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
